@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIST WOLT – כניסה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Rubik:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+  <main class="container">
+    <section class="card login-card fade-in" aria-labelledby="loginTitle">
+      <div class="card-body">
+        <header class="login-brand">
+          <div class="logo-mark">🔥</div>
+          <h1 id="loginTitle">BIST <span class="gradient-text">WOLT</span></h1>
+          <p class="muted">הזמנות אוכל קבוצתיות לצוות, בלי בלאגן בוואטסאפ</p>
+        </header>
+
+        <div class="step-indicator" aria-hidden="true">
+          <span class="on" id="stepDot1"></span>
+          <span id="stepDot2"></span>
+        </div>
+
+        <!-- שלב 1: מספר אישי -->
+        <form id="idForm" novalidate>
+          <div class="field" id="idField">
+            <label for="personalId">מספר אישי <span class="required-mark">*</span></label>
+            <input class="input" id="personalId" name="personalId" type="text" inputmode="numeric"
+                   autocomplete="off" placeholder="לדוגמה: 1111111" maxlength="12">
+            <p class="field-error" id="idError"></p>
+            <p class="form-hint">4–12 ספרות. אין צורך בסיסמה.</p>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" id="idSubmit">כניסה</button>
+        </form>
+
+        <!-- שלב 2: שם מלא, רק בכניסה הראשונה -->
+        <form id="nameForm" novalidate hidden>
+          <p class="notice" style="margin-bottom:16px">ברוך הבא! זו הכניסה הראשונה שלך, נשאר רק להזין שם.</p>
+          <div class="field" id="nameField">
+            <label for="fullName">שם מלא <span class="required-mark">*</span></label>
+            <input class="input" id="fullName" name="fullName" type="text" autocomplete="name"
+                   placeholder="שם פרטי ומשפחה" maxlength="40">
+            <p class="field-error" id="nameError"></p>
+          </div>
+          <div class="form-actions">
+            <button class="btn" type="button" id="backBtn">חזרה</button>
+            <button class="btn btn-primary" type="submit" id="nameSubmit">שמור והמשך</button>
+          </div>
+        </form>
+
+        <p class="form-hint" style="text-align:center;margin-top:18px">
+          לניסיון אפשר להיכנס עם משתמש קיים: 1111, 2222 או 3333
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

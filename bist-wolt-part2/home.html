@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIST WOLT – דף הבית</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Rubik:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="home.html" class="logo"><span class="logo-mark">🔥</span><span dir="ltr">BIST <span class="gradient-text">WOLT</span></span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">☰ תפריט</button>
+      <nav class="main-nav" id="mainNav" aria-label="ניווט ראשי">
+        <ul>
+          <li><a href="home.html" data-page="home">ראשי</a></li>
+          <li><a href="home.html#categories" data-page="categories">קטגוריות</a></li>
+          <li><a href="active.html" data-page="active">הזמנות פעילות</a></li>
+          <li><a href="ratings.html" data-page="ratings">דירוגים</a></li>
+          <li><a href="profile.html" data-page="profile">האיזור שלי</a></li>
+        </ul>
+      </nav>
+      <div class="user-chip" id="userChip"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card hero fade-in" id="hero" aria-labelledby="heroTitle">
+      <div class="hero-content">
+        <h1 id="heroTitle">היי <span class="gradient-text" id="heroName"></span>, מה אוכלים היום?</h1>
+        <p>פתח הזמנה קבוצתית חדשה, או הצטרף לאחת שכבר פתוחה</p>
+        <a class="btn btn-primary" href="#categories">בחר מה בא לך</a>
+      </div>
+    </section>
+
+    <section class="section" id="categories" aria-labelledby="catTitle">
+      <div class="section-head">
+        <h2 id="catTitle">קטגוריות</h2>
+        <p class="muted small" id="todayCount"></p>
+      </div>
+      <div class="grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="section" id="activeSection" aria-labelledby="activeTitle" hidden>
+      <div class="section-head">
+        <h2 id="activeTitle">הזמנות פעילות עכשיו</h2>
+        <a class="btn btn-sm btn-ghost" href="active.html">לכל ההזמנות ←</a>
+      </div>
+      <div class="grid" id="activeGrid"></div>
+    </section>
+
+    <section class="section" aria-labelledby="howTitle">
+      <div class="section-head">
+        <h2 id="howTitle">איך זה עובד?</h2>
+      </div>
+      <ol class="steps">
+        <li class="card"><h3>פותחים הזמנה</h3><p class="muted">בוחרים קטגוריה ופותחים הזמנה קבוצתית עם שם, או מצטרפים לקיימת.</p></li>
+        <li class="card"><h3>כל אחד בוחר</h3><p class="muted">כל אחד בוחר את ההזמנה האישית שלו בתוך הקבוצה, בכמה לחיצות.</p></li>
+        <li class="card"><h3>מוציאים סיכום</h3><p class="muted">בעל ההזמנה מוציא סיכום מסודר ושולח אותו למסעדה.</p></li>
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="topTitle">
+      <div class="section-head">
+        <h2 id="topTitle">המסעדות המדורגות ביותר</h2>
+        <a class="btn btn-sm btn-ghost" href="ratings.html">לכל הדירוגים ←</a>
+      </div>
+      <div class="grid" id="topRestaurants"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">BIST WOLT · תיאום הזמנות אוכל קבוצתיות · פרויקט הקורס, חלק ב׳</div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

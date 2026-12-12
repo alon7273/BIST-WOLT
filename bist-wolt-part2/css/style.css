@@ -1,0 +1,1221 @@
+/* =========================================================
+   BIST WOLT – עיצוב משותף לכל עמודי האתר
+   ========================================================= */
+
+:root {
+  --bg: #0b0b10;
+  --bg-soft: #121218;
+  --surface: #17171f;
+  --surface-2: #1e1e29;
+  --surface-3: #262633;
+  --border: #2b2b38;
+
+  --ink: #f6f5f8;
+  --ink-dim: #b7b6c3;
+  --ink-mute: #83828f;
+
+  --primary: #ff6a3d;
+  --primary-2: #ffb703;
+  --flame: #ff3d5a;
+
+  --success: #2fd672;
+  --danger: #ef4444;
+  --warn: #f59e0b;
+
+  --radius: 1.25rem;
+  --radius-sm: 0.75rem;
+  --shadow-glow: 0 0 40px -10px rgba(255, 106, 61, 0.45);
+
+  --font-display: "Rubik", "Heebo", system-ui, sans-serif;
+  --font-sans: "Heebo", "Rubik", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(255, 106, 61, 0.12), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(255, 183, 3, 0.08), transparent 35%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.25;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--primary);
+  color: #fff;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+main {
+  flex: 1;
+  padding: 28px 0 56px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--primary-2), var(--primary), var(--flame));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.muted {
+  color: var(--ink-dim);
+}
+
+.small {
+  font-size: 0.875rem;
+}
+
+/* ---------- כותרת וניווט ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary-2), var(--primary), var(--flame));
+  font-size: 1.1rem;
+}
+
+.main-nav {
+  flex: 1;
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--ink-dim);
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.main-nav a:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.main-nav a.active {
+  background: rgba(255, 106, 61, 0.15);
+  color: var(--primary);
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  color: var(--primary-2);
+  font-weight: 700;
+}
+
+.menu-toggle {
+  display: none;
+  margin-inline-start: auto;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  cursor: pointer;
+}
+
+/* ---------- תחתית ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 20px 0;
+  color: var(--ink-mute);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* ---------- רכיבים כלליים ---------- */
+
+.card {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg-soft) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.card-body {
+  padding: 22px;
+}
+
+.section {
+  margin-top: 40px;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  font-size: 1.45rem;
+}
+
+.page-title {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.page-sub {
+  margin-top: 6px;
+  color: var(--ink-dim);
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-2 {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s, opacity 0.2s, border-color 0.2s;
+}
+
+.btn:hover {
+  border-color: var(--ink-mute);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  border: none;
+  background: linear-gradient(90deg, var(--primary-2), var(--primary), var(--flame));
+  color: #fff;
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn-danger {
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.1);
+  color: #ff8a8a;
+}
+
+.btn-ghost {
+  background: transparent;
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 0.875rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-open {
+  background: rgba(47, 214, 114, 0.14);
+  color: var(--success);
+}
+
+.badge-closing {
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--warn);
+}
+
+.badge-final {
+  background: rgba(255, 106, 61, 0.16);
+  color: var(--primary);
+}
+
+.badge-closed {
+  background: var(--surface-3);
+  color: var(--ink-mute);
+}
+
+/* ---------- טפסים ---------- */
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label,
+.field legend {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink-dim);
+}
+
+.field fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.required-mark {
+  color: var(--primary);
+}
+
+.input,
+.textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: var(--primary);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--ink-mute);
+}
+
+.field.has-error .input,
+.field.has-error .textarea {
+  border-color: var(--danger);
+}
+
+.field-error {
+  display: none;
+  margin-top: 6px;
+  color: #ff8a8a;
+  font-size: 0.85rem;
+}
+
+.field.has-error .field-error {
+  display: block;
+}
+
+.form-hint {
+  margin-top: 6px;
+  color: var(--ink-mute);
+  font-size: 0.82rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.form-actions .btn-primary {
+  flex: 1;
+}
+
+/* צ'יפים לבחירה */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-dim);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.chip:hover {
+  border-color: var(--ink-mute);
+  color: var(--ink);
+}
+
+.chip.selected {
+  border-color: var(--primary);
+  background: rgba(255, 106, 61, 0.15);
+  color: var(--ink);
+}
+
+/* מונה כמות */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.stepper button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.stepper button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.stepper output {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.stepper-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+/* ---------- הודעות קופצות וחלונות ---------- */
+
+.toast-area {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(420px, calc(100% - 32px));
+}
+
+.toast {
+  padding: 12px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  animation: toast-in 0.25s ease-out;
+}
+
+.toast-success {
+  border-color: rgba(47, 214, 114, 0.5);
+}
+
+.toast-error {
+  border-color: rgba(239, 68, 68, 0.6);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+dialog {
+  width: min(460px, calc(100% - 32px));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+.dialog-body {
+  padding: 24px;
+}
+
+.dialog-body h2 {
+  margin-bottom: 16px;
+  font-size: 1.3rem;
+}
+
+.empty-state {
+  padding: 36px 20px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--ink-dim);
+}
+
+.empty-state .emoji {
+  font-size: 2.2rem;
+}
+
+.empty-state p {
+  margin: 8px 0 16px;
+}
+
+.fade-in {
+  animation: fade-in 0.35s ease-out both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- עמוד כניסה ---------- */
+
+.login-page main {
+  display: grid;
+  place-items: center;
+  padding: 40px 0;
+}
+
+.login-card {
+  width: min(420px, 100%);
+}
+
+.login-brand {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.login-brand .logo-mark {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 18px;
+  font-size: 2rem;
+}
+
+.login-brand h1 {
+  font-size: 2.1rem;
+  font-weight: 800;
+}
+
+.step-indicator {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.step-indicator span {
+  width: 28px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--surface-3);
+}
+
+.step-indicator span.on {
+  background: var(--primary);
+}
+
+/* ---------- דף הבית ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 230px;
+  display: flex;
+  align-items: flex-end;
+  padding: 28px;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(11, 11, 16, 0.95) 10%, rgba(11, 11, 16, 0.35));
+}
+
+.hero-content {
+  position: relative;
+}
+
+.hero h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+}
+
+.hero p {
+  margin-top: 6px;
+  color: var(--ink-dim);
+}
+
+.hero .btn {
+  margin-top: 16px;
+}
+
+.category-card {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  min-height: 170px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.category-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+
+.category-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+
+.category-card:hover img {
+  opacity: 0.7;
+}
+
+.category-card .cat-info {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 16px;
+  background: linear-gradient(0deg, rgba(11, 11, 16, 0.92), transparent);
+}
+
+.category-card h3 {
+  font-size: 1.3rem;
+}
+
+.steps {
+  counter-reset: step;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.steps li {
+  padding: 20px;
+}
+
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: rgba(255, 106, 61, 0.15);
+  color: var(--primary);
+  font-weight: 800;
+}
+
+/* ---------- כרטיס הזמנה קבוצתית ---------- */
+
+.group-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+}
+
+.group-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.group-card h3 {
+  font-size: 1.1rem;
+}
+
+.group-meta {
+  color: var(--ink-dim);
+  font-size: 0.875rem;
+}
+
+.group-card .btn {
+  margin-top: auto;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.filter-bar .input {
+  flex: 1;
+  min-width: 180px;
+}
+
+/* ---------- עמוד הזמנה קבוצתית ---------- */
+
+.group-layout {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr 380px;
+  align-items: start;
+}
+
+.group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.group-header h1 {
+  font-size: 1.8rem;
+}
+
+.owner-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px;
+  margin-bottom: 20px;
+  border: 1px dashed rgba(255, 106, 61, 0.45);
+  border-radius: var(--radius);
+}
+
+.owner-tools strong {
+  width: 100%;
+  font-size: 0.9rem;
+  color: var(--primary);
+}
+
+.participants {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.participants li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.participants li:last-child {
+  border-bottom: none;
+}
+
+.participants .who {
+  flex: 1;
+  min-width: 0;
+}
+
+.participants .who strong {
+  display: block;
+}
+
+.participants .what {
+  color: var(--ink-dim);
+  font-size: 0.9rem;
+}
+
+.participants li.mine {
+  background: rgba(255, 106, 61, 0.06);
+  margin: 0 -12px;
+  padding-inline: 12px;
+  border-radius: var(--radius-sm);
+}
+
+.preview-line {
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink-dim);
+  font-size: 0.9rem;
+}
+
+.preview-line strong {
+  color: var(--ink);
+}
+
+.my-order {
+  border-color: rgba(47, 214, 114, 0.45);
+}
+
+.summary-box {
+  white-space: pre-wrap;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+
+.notice {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border-inline-start: 4px solid var(--warn);
+}
+
+/* ---------- דירוגים ---------- */
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 18px;
+}
+
+.stars {
+  color: var(--primary-2);
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.stars .off {
+  color: var(--surface-3);
+}
+
+.restaurant-card {
+  padding: 18px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.restaurant-card:hover,
+.restaurant-card.open {
+  border-color: var(--primary);
+}
+
+.restaurant-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.restaurant-head h3 {
+  font-size: 1.1rem;
+}
+
+.score-big {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--primary-2);
+}
+
+.restaurant-details {
+  display: none;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.restaurant-card.open .restaurant-details {
+  display: block;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 34px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+}
+
+.bar {
+  height: 8px;
+  border-radius: 8px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--primary-2), var(--primary));
+}
+
+.review {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 0.9rem;
+}
+
+.review-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.star-input {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.star-input button {
+  border: none;
+  background: none;
+  padding: 2px;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--surface-3);
+  cursor: pointer;
+}
+
+.star-input button.on {
+  color: var(--primary-2);
+}
+
+.criteria-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ---------- איזור אישי ---------- */
+
+.stat-card {
+  padding: 20px;
+}
+
+.stat-card .value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.stat-card .label {
+  color: var(--ink-dim);
+  font-size: 0.9rem;
+}
+
+.order-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+}
+
+.order-row .emoji {
+  font-size: 1.8rem;
+}
+
+.order-row .info {
+  flex: 1;
+  min-width: 0;
+}
+
+.last-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.last-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.last-list li:last-child {
+  border-bottom: none;
+}
+
+/* =========================================================
+   רספונסיביות
+   ========================================================= */
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .group-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .user-chip {
+    display: none;
+  }
+
+  .main-nav {
+    display: none;
+    flex-basis: 100%;
+    padding-bottom: 12px;
+  }
+
+  .main-nav.open {
+    display: block;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+  }
+
+  .main-nav a {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+  }
+
+  .grid,
+  .grid-2,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .page-title {
+    font-size: 1.6rem;
+  }
+
+  .hero {
+    min-height: 200px;
+    padding: 20px;
+  }
+
+  .hero h1 {
+    font-size: 1.7rem;
+  }
+
+  .hero .btn,
+  .form-actions .btn {
+    width: 100%;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .card-body {
+    padding: 18px;
+  }
+
+  .owner-tools .btn {
+    flex: 1 1 45%;
+  }
+
+  .order-row {
+    flex-wrap: wrap;
+  }
+
+  .order-row .info {
+    flex-basis: calc(100% - 50px);
+  }
+
+  .order-row .btn {
+    flex: 1;
+  }
+}
+
+/* עמוד ניהול */
+.admin-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+.admin-grid > * {
+  min-width: 0;
+}
+.admin-grid .form-actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 720px) {
+  .admin-grid .form-actions {
+    flex-direction: row;
+  }
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIST WOLT – הזמנות פעילות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Rubik:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="active">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="home.html" class="logo"><span class="logo-mark">🔥</span><span dir="ltr">BIST <span class="gradient-text">WOLT</span></span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">☰ תפריט</button>
+      <nav class="main-nav" id="mainNav" aria-label="ניווט ראשי">
+        <ul>
+          <li><a href="home.html" data-page="home">ראשי</a></li>
+          <li><a href="home.html#categories" data-page="categories">קטגוריות</a></li>
+          <li><a href="active.html" data-page="active">הזמנות פעילות</a></li>
+          <li><a href="ratings.html" data-page="ratings">דירוגים</a></li>
+          <li><a href="profile.html" data-page="profile">האיזור שלי</a></li>
+        </ul>
+      </nav>
+      <div class="user-chip" id="userChip"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">🔥 הזמנות פעילות</h1>
+    <p class="page-sub">כל ההזמנות הקבוצתיות של היום, מכל הקטגוריות, במקום אחד.</p>
+
+    <section class="section" aria-label="רשימת הזמנות">
+      <div class="tabs chips" id="catFilter" aria-label="סינון לפי קטגוריה"></div>
+      <div class="grid" id="allGroups"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">BIST WOLT · תיאום הזמנות אוכל קבוצתיות · פרויקט הקורס, חלק ב׳</div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/active.js"></script>
+</body>
+</html>

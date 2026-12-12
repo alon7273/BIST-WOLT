@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIST WOLT – הזמנה קבוצתית</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Rubik:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="categories">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="home.html" class="logo"><span class="logo-mark">🔥</span><span dir="ltr">BIST <span class="gradient-text">WOLT</span></span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">☰ תפריט</button>
+      <nav class="main-nav" id="mainNav" aria-label="ניווט ראשי">
+        <ul>
+          <li><a href="home.html" data-page="home">ראשי</a></li>
+          <li><a href="home.html#categories" data-page="categories">קטגוריות</a></li>
+          <li><a href="active.html" data-page="active">הזמנות פעילות</a></li>
+          <li><a href="ratings.html" data-page="ratings">דירוגים</a></li>
+          <li><a href="profile.html" data-page="profile">האיזור שלי</a></li>
+        </ul>
+      </nav>
+      <div class="user-chip" id="userChip"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="notFound" hidden>
+      <div class="empty-state">
+        <div class="emoji">🔍</div>
+        <h1 class="page-title">ההזמנה הקבוצתית לא נמצאה</h1>
+        <p>יכול להיות שהיא נמחקה או שהקישור שגוי.</p>
+        <a class="btn btn-primary" href="home.html">חזרה לדף הבית</a>
+      </div>
+    </div>
+
+    <div id="groupPage" hidden>
+      <a class="btn btn-sm btn-ghost" id="backLink" href="home.html">→ חזרה לקטגוריה</a>
+
+      <header class="group-header">
+        <div>
+          <h1 id="groupTitle"></h1>
+          <p class="muted" id="groupMeta"></p>
+        </div>
+        <div id="groupBadge"></div>
+      </header>
+
+      <!-- סרגל כלים – מוצג רק לבעל ההזמנה -->
+      <section class="owner-tools" id="ownerTools" aria-label="כלים לבעל ההזמנה" hidden>
+        <strong>כלים לבעל ההזמנה</strong>
+        <div id="ownerButtons" style="display:contents"></div>
+      </section>
+
+      <div class="group-layout">
+        <!-- טופס ההזמנה / ההזמנה שלי -->
+        <section aria-labelledby="orderAreaTitle">
+          <h2 class="visually-hidden" id="orderAreaTitle">ההזמנה שלי</h2>
+          <div id="orderArea"></div>
+        </section>
+
+        <aside>
+          <section class="card" aria-labelledby="participantsTitle">
+            <div class="card-body">
+              <div class="section-head" style="margin-bottom:8px">
+                <h2 id="participantsTitle" style="font-size:1.15rem">משתתפים</h2>
+                <span class="muted small" id="participantsCount"></span>
+              </div>
+              <ul class="participants" id="participantsList"></ul>
+            </div>
+          </section>
+
+          <section class="card" style="margin-top:16px" aria-labelledby="summaryTitle">
+            <div class="card-body">
+              <h2 id="summaryTitle" style="font-size:1.15rem;margin-bottom:12px">סיכום ביניים</h2>
+              <pre class="summary-box" id="summaryText"></pre>
+              <button class="btn btn-block" type="button" id="copyBtn" style="margin-top:12px">📋 העתק סיכום</button>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">BIST WOLT · תיאום הזמנות אוכל קבוצתיות · פרויקט הקורס, חלק ב׳</div>
+  </footer>
+
+  <!-- חלון: כבר יש מנה פעילה היום -->
+  <dialog id="replaceDialog" aria-labelledby="replaceTitle">
+    <div class="dialog-body">
+      <h2 id="replaceTitle">כבר יש לך הזמנה פעילה</h2>
+      <p class="muted">אפשר להזמין מנה אחת ביום (חומוס נספר בנפרד). ההזמנה הקיימת:</p>
+      <div class="preview-line" id="replaceExisting" style="margin-top:12px"></div>
+      <div class="form-actions">
+        <button class="btn" type="button" id="replaceCancel">ביטול</button>
+        <button class="btn btn-primary" type="button" id="replaceConfirm">מחק והזמן מחדש</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- חלון: שינוי שם ההזמנה -->
+  <dialog id="renameDialog" aria-labelledby="renameTitle">
+    <form class="dialog-body" id="renameForm" novalidate>
+      <h2 id="renameTitle">שינוי שם ההזמנה</h2>
+      <div class="field" id="renameField">
+        <label for="renameInput">שם חדש</label>
+        <input class="input" id="renameInput" type="text" maxlength="30">
+        <p class="field-error"></p>
+      </div>
+      <div class="form-actions">
+        <button class="btn" type="button" id="renameCancel">ביטול</button>
+        <button class="btn btn-primary" type="submit">שמירה</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/app.js"></script>
+  <script src="js/menus.js"></script>
+  <script src="js/group.js"></script>
+</body>
+</html>

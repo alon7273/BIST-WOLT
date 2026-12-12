@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIST WOLT – האיזור שלי</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Rubik:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="profile">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="home.html" class="logo"><span class="logo-mark">🔥</span><span dir="ltr">BIST <span class="gradient-text">WOLT</span></span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">☰ תפריט</button>
+      <nav class="main-nav" id="mainNav" aria-label="ניווט ראשי">
+        <ul>
+          <li><a href="home.html" data-page="home">ראשי</a></li>
+          <li><a href="home.html#categories" data-page="categories">קטגוריות</a></li>
+          <li><a href="active.html" data-page="active">הזמנות פעילות</a></li>
+          <li><a href="ratings.html" data-page="ratings">דירוגים</a></li>
+          <li><a href="profile.html" data-page="profile">האיזור שלי</a></li>
+        </ul>
+      </nav>
+      <div class="user-chip" id="userChip"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section-head" aria-labelledby="profileName">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span class="avatar" id="bigAvatar" style="width:56px;height:56px;font-size:1.5rem"></span>
+        <div>
+          <h1 class="page-title" id="profileName"></h1>
+          <p class="page-sub" id="profileSub"></p>
+        </div>
+      </div>
+      <button class="btn btn-danger" type="button" id="logoutBtn">התנתקות</button>
+    </section>
+
+    <section class="section" aria-labelledby="statsTitle">
+      <h2 class="visually-hidden" id="statsTitle">סטטיסטיקה</h2>
+      <div class="grid" id="stats"></div>
+    </section>
+
+    <section class="section" aria-labelledby="todayTitle">
+      <div class="section-head">
+        <h2 id="todayTitle">הזמנות פעילות היום</h2>
+      </div>
+      <div id="todayOrders"></div>
+    </section>
+
+    <section class="section" aria-labelledby="lastTitle">
+      <div class="section-head">
+        <h2 id="lastTitle">המנה האחרונה שלי בכל קטגוריה</h2>
+      </div>
+      <div class="card"><div class="card-body"><ul class="last-list" id="lastOrders"></ul></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">BIST WOLT · תיאום הזמנות אוכל קבוצתיות · פרויקט הקורס, חלק ב׳</div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIST WOLT – קטגוריה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Rubik:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="categories">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="home.html" class="logo"><span class="logo-mark">🔥</span><span dir="ltr">BIST <span class="gradient-text">WOLT</span></span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">☰ תפריט</button>
+      <nav class="main-nav" id="mainNav" aria-label="ניווט ראשי">
+        <ul>
+          <li><a href="home.html" data-page="home">ראשי</a></li>
+          <li><a href="home.html#categories" data-page="categories">קטגוריות</a></li>
+          <li><a href="active.html" data-page="active">הזמנות פעילות</a></li>
+          <li><a href="ratings.html" data-page="ratings">דירוגים</a></li>
+          <li><a href="profile.html" data-page="profile">האיזור שלי</a></li>
+        </ul>
+      </nav>
+      <div class="user-chip" id="userChip"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card hero fade-in" id="catHero">
+      <div class="hero-content">
+        <h1 id="catTitle"></h1>
+        <p id="catSubtitle"></p>
+        <button class="btn btn-primary" type="button" id="newGroupBtn">+ הזמנה חדשה</button>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="listTitle">
+      <div class="section-head">
+        <h2 id="listTitle">הזמנות קבוצתיות היום</h2>
+        <p class="muted small" id="resultCount"></p>
+      </div>
+
+      <div class="filter-bar" role="search">
+        <label class="visually-hidden" for="searchInput">חיפוש הזמנה</label>
+        <input class="input" id="searchInput" type="search" placeholder="חיפוש לפי שם הזמנה או שם הפותח">
+        <div class="chips" id="statusFilter" aria-label="סינון לפי סטטוס">
+          <button class="chip selected" type="button" data-status="all">הכל</button>
+          <button class="chip" type="button" data-status="active">פתוחות</button>
+          <button class="chip" type="button" data-status="done">סגורות</button>
+        </div>
+      </div>
+
+      <div class="grid" id="groupList"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">BIST WOLT · תיאום הזמנות אוכל קבוצתיות · פרויקט הקורס, חלק ב׳</div>
+  </footer>
+
+  <dialog id="newGroupDialog" aria-labelledby="dialogTitle">
+    <form class="dialog-body" id="newGroupForm" novalidate>
+      <h2 id="dialogTitle">פתיחת הזמנה קבוצתית</h2>
+      <div class="field" id="groupNameField">
+        <label for="groupName">שם ההזמנה <span class="required-mark">*</span></label>
+        <input class="input" id="groupName" type="text" maxlength="30" placeholder='לדוגמה: "שווארמה 195"'>
+        <p class="field-error"></p>
+        <p class="form-hint">השם יופיע לכל מי שנכנס לקטגוריה. <span id="nameCounter">0</span>/30</p>
+      </div>
+      <div class="form-actions">
+        <button class="btn" type="button" id="cancelDialog">ביטול</button>
+        <button class="btn btn-primary" type="submit" id="createBtn">פתיחת הזמנה</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/app.js"></script>
+  <script src="js/category.js"></script>
+</body>
+</html>
